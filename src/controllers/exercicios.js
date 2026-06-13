@@ -2,51 +2,63 @@ import Service from "../services/exercicios.js"
 
 class Controller {
     Somar(req, res) {
-        const { num1, num2 } = req.body
-
-        if (isNaN(num1) || isNaN(num2)) {
-            return res.status(400).send({ erro: "Os valores informados devem ser números" })
+        try {
+            const { num1, num2 } = req.body
+            const resultado = Service.Somar(num1, num2)
+            res.status(200).send({ resultado })
+        } catch (erro) {
+            res.status(400).send({ erro: erro.message })
         }
-
-        const resultado = Service.Somar(num1, num2)
-        res.status(200).send({ resultado })
     }
 
     Subtrair(req, res) {
-        const { num1, num2 } = req.body
-
-        if (isNaN(num1) || isNaN(num2)) {
-            return res.status(400).send({ erro: "Os valores informados devem ser números" })
+        try {
+            const { num1, num2 } = req.body
+            const resultado = Service.Subtrair(num1, num2)
+            res.status(200).send({ resultado })
+        } catch (erro) {
+            res.status(400).send({ erro: erro.message })
         }
-
-        const resultado = Service.Subtrair(num1, num2)
-        res.status(200).send({ resultado })
     }
 
     Multiplicar(req, res) {
-        const { num1, num2 } = req.body
-
-        if (isNaN(num1) || isNaN(num2)) {
-            return res.status(400).send({ erro: "Os valores informados devem ser números" })
+        try {
+            const { num1, num2 } = req.body
+            const resultado = Service.Multiplicar(num1, num2)
+            res.status(200).send({ resultado })
+        } catch (erro) {
+            res.status(400).send({ erro: erro.message })
         }
-
-        const resultado = Service.Multiplicar(num1, num2)
-        res.status(200).send({ resultado })
     }
 
     Dividir(req, res) {
-        const { num1, num2 } = req.body
-
-        if (isNaN(num1) || isNaN(num2)) {
-            return res.status(400).send({ erro: "Os valores informados devem ser números" })
+        try {
+            const { num1, num2 } = req.body
+            const resultado = Service.Dividir(num1, num2)
+            res.status(200).send({ resultado })
+        } catch (erro) {
+            res.status(400).send({ erro: erro.message })
         }
+    }
 
-        if (num2 === 0) {
-            return res.status(400).send({ erro: "Não é possível dividir por zero" })
+    Potencia(req, res) {
+        try {
+            const { num1, num2 } = req.body
+            const resultado = Service.Potencia(num1, num2)
+            res.status(200).send({ resultado })
+        } catch (erro) {
+            res.status(400).send({ erro: erro.message })
         }
+    }
 
-        const resultado = Service.Dividir(num1, num2)
-        res.status(200).send({ resultado })
+    Raiz(req, res) {
+        try {
+            const { num1, num2 } = req.body
+            const resultado = Service.Raiz(num1, num2)
+            res.status(200).send({ resultado })
+        } catch (erro) {
+            res.status(400).send({ erro: erro.message })
+        }
     }
 }
 
